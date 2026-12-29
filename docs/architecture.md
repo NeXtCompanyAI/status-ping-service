@@ -24,7 +24,8 @@ product exposes no network service and stores no state.
   Pure, deterministic, no I/O.
 - **CLI** (`status_ping/__main__.py`) — parses the service name argument, calls `ping_status`
   and writes the JSON result to stdout.
-- **Test suite** (`tests/`) — pytest tests for the function and for the CLI.
+- **Test suite** (`tests/`) — pytest tests for the function, for the CLI and for the
+  acceptance criteria of the product.
 - **Test runner** (`scripts/test`) — bash script that runs the suite.
 
 ## Interfaces
@@ -86,6 +87,7 @@ status_ping/
 tests/
   test_ping_status.py  # tests for the health check function
   test_cli.py          # tests for the CLI output and exit code
+  test_acceptance.py   # end-to-end acceptance tests for the library, the CLI and the runner
 scripts/
   test               # bash runner: runs the pytest suite, exits non-zero on failure
 docs/
@@ -124,6 +126,10 @@ bash scripts/test
   - `ping_status(service_name)` returns exactly `{'service': service_name, 'status': 'ok'}`
     for several service names.
   - The CLI prints the JSON output of `ping_status` to stdout and exits with code `0`.
+- `tests/test_acceptance.py` checks the acceptance criteria end to end: the exact
+  `ping_status` result, the CLI JSON output and exit code `0`, that `scripts/test` runs the
+  pytest suite and exits non-zero when a test fails, and that no product or test module
+  imports a network module.
 - No test performs an external network call: the product makes none, and the CLI tests run the
   module in a subprocess with `sys.executable` and assert on stdout and the exit code. Tests
   need no network and no external services.
