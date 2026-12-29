@@ -1,0 +1,2 @@
+# Test-only dependency. The product itself uses the standard library only.
+pytest
