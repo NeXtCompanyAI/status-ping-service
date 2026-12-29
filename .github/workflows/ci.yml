@@ -14,6 +14,12 @@ jobs:
       # Toolchain setup for the project's stack goes here when the runner's defaults are not enough
       # (for example actions/setup-node, actions/setup-java, actions/setup-go).
 
+      - name: Install the test toolchain
+        run: |
+          python3 --version
+          python3 -m pip install pytest
+          python3 -m pytest --version
+
       - name: Tests
         run: |
           if [ -f scripts/test ]; then bash scripts/test; else echo "No scripts/test yet"; fi
