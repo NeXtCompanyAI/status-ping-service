@@ -4,13 +4,6 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-{
-  echo "--- probe ---"
-  echo "git ls-files -s scripts/test: $(git ls-files -s scripts/test 2>&1)"
-  echo "ls -l scripts/test: $(ls -l scripts/test 2>&1)"
-  echo "--- end probe ---"
-} >&2
-
 if ! python3 -m pytest --version >/dev/null 2>&1; then
   echo "scripts/test: pytest is not available for python3." >&2
   echo "Install it first, for example: python3 -m pip install pytest" >&2
