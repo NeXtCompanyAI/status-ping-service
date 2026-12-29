@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Run the whole test suite. Exits non-zero when a test fails.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+if ! python3 -m pytest --version >/dev/null 2>&1; then
+  echo "pytest is not installed; installing it"
+  python3 -m pip install --quiet pytest
+fi
+
+python3 -m pytest -q
